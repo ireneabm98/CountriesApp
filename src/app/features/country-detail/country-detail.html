@@ -1,0 +1,8 @@
+<section class="card" *ngIf="country">
+    <img class="flag" [src]="imgSrc" (error)="onImgError()" [attr.alt]="country.flags?.alt || country.name.common" />
+
+    <div class="info">
+        <h2 app-uppercase>{{ country.name.common }}</h2>
+        <p class="official">{{ country.name.official }}</p>
+    </div>
+</section>

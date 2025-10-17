@@ -1,0 +1,26 @@
+<div class="container">
+    <h1>Countries</h1>
+
+    <mat-form-field appearance="outline" class="full">
+        <mat-label>Buscar país</mat-label>
+        <input type="text" matInput [formControl]="search" [matAutocomplete]="auto" placeholder="Escribe nombre común u oficial" />
+
+        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayCountry">
+            <ng-container *ngIf="filtered$ | async as list; else loading">
+                <mat-option *ngFor="let c of list" [value]="c" (click)="onOptionSelected(c)">
+                    <div class="option">
+                        <span class="common">{{ c.name.common }}</span>
+                        <span class="official">{{ c.name.official }}</span>
+                    </div>
+                </mat-option>
+                <mat-option *ngIf="list.length === 0" disabled>No hay resultados</mat-option>
+            </ng-container>
+        </mat-autocomplete>
+
+        <ng-template #loading>
+            <mat-option disabled>Cargando...</mat-option>
+        </ng-template>
+    </mat-form-field>
+
+    <app-country-detail [country]="selected()"></app-country-detail>
+</div>
