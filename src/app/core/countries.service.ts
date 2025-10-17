@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, map, catchError, of } from 'rxjs';
 import { Country } from './models/country';
+import { Observable, map, catchError, of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class CountriesService {
-  private readonly url = 'https://restcountries.com/v3.1/all?fields=name,flags';
+  
+  private readonly url = 'https://restcountries.com/v3.1/all?fields=name,flags,cca2';
 
   constructor(private http: HttpClient) {}
 

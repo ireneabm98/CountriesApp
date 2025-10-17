@@ -1,0 +1,51 @@
+/* Card de detalle */
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+.card-header {
+    background: #f3f5f7;
+    padding: 18px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.card-body {
+    padding: 28px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.flag {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, .06);
+    background: #fff;
+}
+
+.card-footer {
+    padding: 16px 20px 22px;
+    text-align: center;
+    color: #4b5563;
+    font-size: 16px;
+    border-top: 1px solid #eef0f3;
+}
+
+@media (max-width: 600px) {
+    .flag-wrap {
+        width: 200px;
+        height: 130px;
+    }
+    .card-header {
+        font-size: 20px;
+    }
+}

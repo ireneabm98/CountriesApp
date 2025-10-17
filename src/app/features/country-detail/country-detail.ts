@@ -12,11 +12,8 @@ import { Country } from '../../core/models/country';
 })
 export class CountryDetailComponent implements OnChanges {
   @Input() country?: Country;
-
-  // src actual de la imagen que se mostrará
   imgSrc = '';
 
-  // Placeholder inline SVG (texto “No flag”)
   private readonly placeholder =
     'data:image/svg+xml;utf8,' +
     encodeURIComponent(
@@ -28,23 +25,22 @@ export class CountryDetailComponent implements OnChanges {
     );
 
   ngOnChanges(): void {
-    // Al recibir país, inicializa a SVG -> PNG -> placeholder
-    this.imgSrc =
-      this.country?.flags?.svg ||
-      this.country?.flags?.png ||
-      this.placeholder;
+    this.imgSrc = this.flagUrl(this.country) || this.placeholder;
   }
 
-  // Si falla la carga, intenta PNG y luego placeholder
-  onImgError() {
-    const svg = this.country?.flags?.svg;
-    const png = this.country?.flags?.png;
+  flagUrl(c?: Country): string | '' {
+    if (!c?.cca2) return '';
+    const cdn = `https://flagcdn.com/w160/${c.cca2.toLowerCase()}.png`;
+    return cdn || c.flags.png || c.flags.svg || '';
+  }
 
-    if (this.imgSrc === svg && png) {
-      this.imgSrc = png;      // fallback a PNG
+  onImgError(): void {
+    if (this.country?.flags?.png && this.imgSrc !== this.country.flags.png) {
+      this.imgSrc = this.country.flags.png;
+    } else if (this.country?.flags?.svg && this.imgSrc !== this.country.flags.svg) {
+      this.imgSrc = this.country.flags.svg;
     } else {
-      this.imgSrc = this.placeholder; // último recurso
+      this.imgSrc = this.placeholder;
     }
   }
 }
-

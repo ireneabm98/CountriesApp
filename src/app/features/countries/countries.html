@@ -1,24 +1,28 @@
 <div class="container">
-    <h1>Countries</h1>
+    <h1>Search for a country</h1>
 
-    <mat-form-field appearance="outline" class="full">
-        <mat-label>Buscar país</mat-label>
-        <input type="text" matInput [formControl]="search" [matAutocomplete]="auto" placeholder="Escribe nombre común u oficial" />
+    <mat-form-field appearance="outline" class="full soft">
+        <mat-icon matPrefix>search</mat-icon>
+
+        <input type="text" matInput [formControl]="search" [matAutocomplete]="auto" placeholder="Type to search countries..." />
 
         <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayCountry">
             <ng-container *ngIf="filtered$ | async as list; else loading">
+
+                <!--bandera a la izquierda, nombre a la derecha -->
                 <mat-option *ngFor="let c of list" [value]="c" (click)="onOptionSelected(c)">
-                    <div class="option">
-                        <span class="common">{{ c.name.common }}</span>
-                        <span class="official">{{ c.name.official }}</span>
+                    <div class="opt-row">
+                        <img class="flag-icon" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Flag" [src]="flagUrl(c)" (error)="onFlagError($event, c)" [attr.alt]="c?.name?.common || 'Flag'" />
+                        <span class="name">{{ c.name.common }}</span>
                     </div>
                 </mat-option>
-                <mat-option *ngIf="list.length === 0" disabled>No hay resultados</mat-option>
+
+                <mat-option *ngIf="list.length === 0" disabled>No results</mat-option>
             </ng-container>
         </mat-autocomplete>
 
         <ng-template #loading>
-            <mat-option disabled>Cargando...</mat-option>
+            <mat-option disabled>Loading...</mat-option>
         </ng-template>
     </mat-form-field>
 

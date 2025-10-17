@@ -1,7 +1,7 @@
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: '[app-uppercase]',   // kebab-case (evita warnings del validador HTML)
+  selector: '[app-uppercase]', 
   standalone: true,
   host: { '[style.text-transform]': '"uppercase"' }
 })
